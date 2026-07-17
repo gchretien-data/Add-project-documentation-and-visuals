@@ -57,7 +57,7 @@ Plusieurs modèles de régression sont comparés afin d'identifier la solution l
 Le modèle retenu est ensuite utilisé pour estimer automatiquement la valeur de nouveaux biens immobiliers.
 
 <p align="center">
-<img src="images/prediction_model_comparison" width="750">
+<img src="images/prediction_model_comparison.jpg" width="750">
 </p>
 
 ---
@@ -69,7 +69,7 @@ Le modèle **K-Means** permet de regrouper automatiquement les biens présentant
 Après son entraînement sur les données historiques, il est appliqué à un nouvel échantillon afin de qualifier automatiquement chaque bien.
 
 <p align="center">
-<img src="images/automatic_property_classification" width="750">
+<img src="images/automatic_property_classification.jpg" width="750">
 </p>
 
 ---
