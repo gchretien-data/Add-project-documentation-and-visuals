@@ -1,119 +1,172 @@
-# Analyse du marché immobilier parisien avec Python
+# 🏠 Analyse du marché immobilier parisien avec Python
 
-## Contexte
+## 📌 Contexte
 
-Dans le cadre d'une mission réalisée pour **Les Plus Beaux Logis de Paris**, l'objectif est de développer une solution d'aide à la décision basée sur le Machine Learning.
+Dans le cadre de ma formation **Business Intelligence Analyst chez OpenClassrooms**, ce projet avait pour objectif de développer une solution d'aide à la décision pour **Les Plus Beaux Logis de Paris**, à partir de données immobilières historiques.
 
 Deux besoins métier ont été identifiés :
 
-- **Estimer automatiquement la valeur d'un bien immobilier** à partir de ses caractéristiques.
-- **Qualifier automatiquement de nouveaux biens** afin de faciliter leur analyse.
+- **estimer automatiquement la valeur d'un bien immobilier** à partir de ses caractéristiques ;
+- **qualifier automatiquement de nouveaux biens** afin de faciliter l'analyse des opportunités.
+
+Le projet s'appuie sur l'analyse de plus de **26 000 transactions immobilières parisiennes entre 2017 et 2021**.
 
 ---
 
-# Objectifs
+## 🎯 Objectifs
 
-- Explorer les données immobilières parisiennes.
-- Identifier les tendances du marché.
+- Explorer et préparer les données immobilières.
+- Identifier les principales tendances du marché parisien.
 - Comparer plusieurs modèles de Machine Learning.
-- Construire un modèle de prédiction.
-- Développer un modèle de classification automatique.
-- Formuler des recommandations métier.
+- Sélectionner un modèle de prédiction adapté.
+- Utiliser une méthode de clustering pour qualifier automatiquement des biens.
+- Interpréter les résultats dans une logique d'aide à la décision.
 
 ---
 
-# Technologies utilisées
+## 🛠️ Outils et technologies
 
 - Python
+- Jupyter Notebook
 - Pandas
 - NumPy
 - Matplotlib
 - SciPy
 - Scikit-learn
-- Jupyter Notebook
 
 ---
 
-# Analyse exploratoire
+## 🔎 Analyse exploratoire
 
-Une première phase d'analyse permet de mieux comprendre le marché immobilier parisien avant la phase de modélisation.
+Une première phase d'analyse a permis d'étudier l'évolution du marché immobilier parisien et de préparer les données nécessaires à la modélisation.
 
-Les principaux enseignements sont :
+L'analyse met notamment en évidence l'évolution du **prix moyen au m² des appartements entre 2017 et 2021**.
 
-- augmentation du prix moyen au m² entre 2017 et 2020 ;
-- prix moyen au m² plus élevé pour les locaux commerciaux ;
-- tendances du marché exploitables pour entraîner les modèles de Machine Learning.
+![Évolution du prix moyen au m²](images/evolution-prix-m2.png)
 
----
-
-# Développement des modèles
-
-Le projet repose sur deux approches complémentaires.
-
-## Prédiction de la valeur des biens
-
-Plusieurs modèles de régression sont comparés afin d'identifier la solution la plus performante.
-
-Le modèle retenu est ensuite utilisé pour estimer automatiquement la valeur de nouveaux biens immobiliers.
-
-<p align="center">
-<img src="images/prediction_model_comparison.jpg" width="750">
-</p>
+Cette étape permet de replacer les résultats des modèles dans leur contexte métier avant de passer à la prédiction.
 
 ---
 
-## Qualification automatique des biens
+## 🤖 Prédiction de la valeur des biens
 
-Le modèle **K-Means** permet de regrouper automatiquement les biens présentant des caractéristiques similaires.
+Plusieurs algorithmes de régression ont été comparés afin d'identifier la solution la plus performante :
 
-Après son entraînement sur les données historiques, il est appliqué à un nouvel échantillon afin de qualifier automatiquement chaque bien.
+- Régression linéaire ;
+- Arbre de décision ;
+- Random Forest ;
+- Gradient Boosting.
 
-<p align="center">
-<img src="images/automatic_property_classification.jpg" width="750">
-</p>
+### Comparaison des modèles
 
----
+![Comparaison des modèles de prédiction](images/prediction_model_comparison.jpg)
 
-# Apports métier
+Le **Random Forest** a été retenu comme modèle final en raison de ses performances sur les données de test.
 
-Les deux modèles répondent à des besoins complémentaires :
+Sur l'ensemble des biens, il obtient une **MAPE d'environ 3,22 %**.
 
- Estimer rapidement la valeur d'un bien immobilier.
+Sur le périmètre spécifique des appartements, les travaux complémentaires ont permis d'obtenir une **MAPE d'environ 3,02 %**.
 
- Qualifier automatiquement de nouveaux biens.
-
-Ils permettent de :
-
-- accélérer les premières analyses ;
-- homogénéiser les estimations ;
-- accompagner les équipes dans leurs décisions.
-
-Le Machine Learning constitue une **aide à la décision** et ne remplace pas l'expertise des professionnels de l'immobilier.
+Le modèle peut ensuite être appliqué à de nouveaux biens afin de fournir une première estimation de leur valeur.
 
 ---
 
-# Perspectives
+## 🧩 Qualification automatique des biens avec K-Means
 
-Plusieurs pistes d'amélioration peuvent être envisagées :
+Une deuxième approche a été développée afin de **qualifier automatiquement les biens immobiliers**.
 
-- intégrer de nouvelles variables (DPE, étage, ascenseur, année de construction...) ;
-- tester d'autres algorithmes de Machine Learning ;
-- réentraîner régulièrement les modèles avec des données plus récentes.
+Le modèle **K-Means** permet d'identifier des groupes de biens présentant des caractéristiques similaires à partir des données historiques.
 
----
+### Clustering sur les données historiques
 
-# Contenu du dépôt
+![Clustering K-Means](images/kmeans-clustering.png)
 
-```
- Analyse-marche-immobilier-python
-│
-├── README.md
-└── images/
-```
+L'analyse fait apparaître **deux clusters**, construits notamment à partir de la surface réelle et du prix au m².
+
+Cette segmentation constitue une méthode complémentaire à la prédiction : elle permet de positionner un bien par rapport aux caractéristiques observées dans l'historique.
 
 ---
 
-# Réalisé par
+## 🏘️ Application à de nouveaux biens
+
+Le modèle de clustering a ensuite été appliqué à un portefeuille de **40 nouveaux biens**.
+
+### Qualification automatique du portefeuille
+
+![Qualification automatique des nouveaux biens](images/automatic_property_classification.jpg)
+
+Chaque nouveau bien peut ainsi être rattaché automatiquement à l'un des groupes identifiés à partir des données historiques.
+
+Cette qualification fournit une première lecture du portefeuille et permet d'accélérer l'analyse des nouvelles opportunités.
+
+---
+
+## 💡 Apports métier
+
+Les deux approches répondent à des besoins complémentaires.
+
+### Random Forest
+
+- Fournir une première estimation de la valeur d'un bien.
+- Homogénéiser les estimations.
+- Accélérer l'évaluation des opportunités.
+
+### K-Means
+
+- Qualifier automatiquement de nouveaux biens.
+- Identifier des groupes présentant des caractéristiques similaires.
+- Faciliter la priorisation et l'analyse des dossiers.
+
+Ces modèles constituent des **outils d'aide à la décision**. Ils ne remplacent pas l'expertise métier nécessaire à la validation finale d'une opportunité immobilière.
+
+---
+
+## 🧠 Compétences développées
+
+### Data Analysis
+
+- Préparation et nettoyage des données
+- Analyse exploratoire
+- Analyse statistique
+- Data Visualisation
+- Interprétation des résultats
+
+### Machine Learning
+
+- Préparation des données pour la modélisation
+- Séparation des données d'entraînement et de test
+- Comparaison de plusieurs modèles prédictifs
+- Évaluation des performances
+- Random Forest
+- Clustering K-Means
+- Application des modèles à de nouvelles données
+
+### Business Intelligence & aide à la décision
+
+- Traduction d'un besoin métier en problématique analytique
+- Sélection d'indicateurs de performance
+- Comparaison de solutions à partir de résultats mesurables
+- Interprétation métier des modèles
+- Formulation de recommandations
+- Communication des limites d'une analyse
+
+---
+
+## 🔄 Limites et perspectives
+
+Plusieurs pistes permettraient de poursuivre l'amélioration de la solution :
+
+- enrichir les données avec de nouvelles caractéristiques des biens ;
+- intégrer des variables métier complémentaires ;
+- tester d'autres algorithmes ;
+- actualiser régulièrement les données ;
+- réentraîner les modèles afin de tenir compte de l'évolution du marché.
+
+La performance d'un modèle reste dépendante de la **qualité, de la représentativité et de l'actualisation des données disponibles**.
+
+---
+
+## 👤 Réalisé par
 
 **Géraldine Chrétien**
 
